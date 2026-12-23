@@ -19,9 +19,7 @@
 
 ## 快速开始
 
-```text
-双击 dist\PhoneMirror.exe
-```
+到 [Releases](https://github.com/Ustinian-ss/phone-mirror/releases) 下载 `PhoneMirror.exe`（约 11 MB），双击运行。
 
 首次运行会把内置运行时解压到 `%LOCALAPPDATA%\PhoneMirror\runtime-<hash>\`，之后秒开。
 
@@ -47,7 +45,7 @@
 ## 命令行（排障用）
 
 ```powershell
-dist\PhoneMirror.exe --selftest     # 自检：解压运行时、列设备，结果写到 dist\selftest.txt
+PhoneMirror.exe --selftest     # 自检：解压运行时、列设备，结果写到 exe 同目录的 selftest.txt
 ```
 
 ## 从源码构建
@@ -69,8 +67,7 @@ phone-mirror/
 ├─ src/PhoneMirror.cs      # 全部源码（WinForms 面板 + 运行时解压 + adb/scrcpy 调用）
 ├─ build.ps1               # 一键构建单文件 exe
 ├─ vendor/scrcpy/          # 内置的 scrcpy 5.0.1 运行时（被压进 exe）
-├─ dist/PhoneMirror.exe    # 产物：11 MB 单文件
-├─ dist/使用说明.txt        # 给最终用户看的简版说明
+├─ dist/使用说明.txt        # 给最终用户看的简版说明（exe 由构建脚本生成并发布到 Releases，不入库）
 └─ docs/screenshot.png
 ```
 
@@ -95,3 +92,7 @@ phone-mirror/
 未验证：
 - 没有对面板按钮做自动化点击测试（GUI 逻辑是 adb/scrcpy 命令的薄封装，命令本身已验证）
 - 声音是否真的从电脑喇叭出声，需要人耳确认
+
+## 许可
+
+本项目 MIT，见 [LICENSE](LICENSE)；内置的 scrcpy 为 Apache-2.0，许可证见 `vendor/scrcpy/LICENSE.txt`。

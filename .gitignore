@@ -1,6 +1,4 @@
 # 构建产物
 build/
 *.zip
-
-# 产物 exe / 说明按需保留，避免误提交时体积膨胀可放开下行
-# dist/PhoneMirror.exe
+dist/*.exe
